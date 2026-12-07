@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timeline Card Battle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">TURN <b id="turnNo">1</b></span>
+        <h1>타임라인 전투</h1>
+      </div>
+      <div class="top-actions">
+        <button id="startBtn" class="primary">턴 시작</button>
+        <button id="discardBtn">손패 버리기 모드</button>
+      </div>
+    </header>
+
+    <section class="combat-portraits" aria-label="전투 그래픽">
+      <div class="portrait-side player-side">
+        <div class="character-graphic player-graphic" aria-label="플레이어 탐험가"><span>⚔</span></div>
+        <strong>탐험가</strong>
+      </div>
+      <div class="vs-mark">VS</div>
+      <div class="portrait-side enemy-side" id="enemyPortraits"></div>
+    </section>
+
+    <section class="battlefield">
+      <aside class="party-panel">
+        <div class="unit-card player-unit" id="playerUnit"></div>
+      </aside>
+
+      <section class="center-column">
+        <div class="enemy-row" id="enemyRow"></div>
+        <div class="timeline-wrap">
+          <div class="timeline-label">타임라인</div>
+          <div class="timeline-line">
+            <div id="preemptSlot" class="preempt-slot" hidden></div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </div>
+        <div class="log" id="battleLog"></div>
+      </section>
+    </section>
+
+    <section class="hand-section">
+      <div class="hand-header">
+        <span>손패 <b id="handCount">0 / 6</b></span>
+        <span class="deck-info">덱 <b id="deckCount">0</b> · 버림 <b id="discardCount">0</b></span>
+      </div>
+      <div class="hand" id="hand"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <article class="card-modal" id="cardModal"></article>
+  </div>
+  <div class="modal-backdrop" id="endModalBackdrop" hidden>
+    <article class="end-modal">
+      <span class="end-kicker">전투 종료</span>
+      <h2 id="endTitle">승리</h2>
+      <p id="endSummary"></p>
+      <button id="restartBtn" class="primary">새 전투 시작</button>
+    </article>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
